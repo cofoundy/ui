@@ -17,6 +17,10 @@ npm test                 # Run tests
 npm run test:watch       # Watch mode
 npm run test:coverage    # Coverage report
 
+# Lockup de cada app de Cofoundy Identity (id.cofoundy.dev): una línea en
+# src/assets/brand/identity/apps.json → SVG en ui.cofoundy.dev/brand/identity/<slug>.svg
+npm run gen:lockups      # verify:lockups en CI
+
 # Build IIFE (standalone widget)
 npm run build:iife
 
