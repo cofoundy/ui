@@ -51,11 +51,19 @@ function toArrayBuffer(b: Buffer): ArrayBuffer {
   return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
 }
 
-function text(font: Font, s: string, x: number, y: number, size: number, fill: string) {
+function text(font: Font, s: string, x: number, y: number, size: number, fill: string, cls = "") {
   const opts = { letterSpacing: LAYOUT.tracking };
   const d = font.getPath(s, x, y, size, opts).toPathData(2);
   const width = font.getAdvanceWidth(s, size, opts);
-  return { svg: `<path fill="${fill}" d="${d}"/>`, width };
+  const klass = cls ? ` class="${cls}"` : "";
+  return { svg: `<path${klass} fill="${fill}" d="${d}"/>`, width };
+}
+
+/** El login de Casdoor pone fondo oscuro con prefers-color-scheme: dark; la tinta navy se aclara ahí. */
+const DARK = `<style>@media (prefers-color-scheme: dark){.ink{fill:#F5F7FA}}</style>`;
+
+function esc(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 function isologoInner(): string {
@@ -69,22 +77,23 @@ export function renderLockup(name: string): string {
   const c = ink();
   const x = LAYOUT.isologo + LAYOUT.gap;
   const l1 = name ? LAYOUT.line1 : LAYOUT.oneLine;
-  const a = text(font600, "Cofoundy", x, l1.baseline, l1.size, c.cofoundy);
+  const a = text(font600, "Cofoundy", x, l1.baseline, l1.size, c.cofoundy, "ink");
   const space = font600.getAdvanceWidth(" ", l1.size);
   const b = text(font600, "Identity", x + a.width + space, l1.baseline, l1.size, c.identity);
   const parts = [a.svg, b.svg];
   let textWidth = a.width + space + b.width;
   if (name) {
-    const n = text(font600, name, x, LAYOUT.line2.baseline, LAYOUT.line2.size, c.app);
+    const n = text(font600, name, x, LAYOUT.line2.baseline, LAYOUT.line2.size, c.app, "ink");
     parts.push(n.svg);
     textWidth = Math.max(textWidth, n.width);
   }
   const width = Math.ceil(x + textWidth + LAYOUT.padRight);
-  const label = name ? `Cofoundy Identity · ${name}` : "Cofoundy Identity";
+  const label = esc(name ? `Cofoundy Identity · ${name}` : "Cofoundy Identity");
   return [
     `<!-- generado por scripts/gen-identity-lockups.ts desde apps.json: no editar a mano -->`,
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${LAYOUT.height}" width="${width}" height="${LAYOUT.height}" role="img" aria-label="${label}">`,
     `<title>${label}</title>`,
+    DARK,
     isologoInner(),
     ...parts,
     `</svg>`,

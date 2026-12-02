@@ -20,6 +20,13 @@ describe("lockups de Cofoundy Identity", () => {
   it("sin nombre: solo «Cofoundy Identity», sin segunda línea", () => {
     const svg = renderLockup("");
     expect(svg).toContain('aria-label="Cofoundy Identity"');
-    expect(svg.split("\n").filter((l) => l.startsWith("<path fill=")).length).toBe(2); // «Cofoundy» + «Identity»
+    expect(svg.split("\n").filter((l) => /^<path( class="ink")? fill=/.test(l)).length).toBe(2); // «Cofoundy» + «Identity»
+  });
+
+  it("tema oscuro: la tinta navy se aclara y el nombre se escapa", () => {
+    const svg = renderLockup("A & B");
+    expect(svg).toContain("prefers-color-scheme: dark");
+    expect(svg.match(/class="ink"/g)?.length).toBe(2); // «Cofoundy» + el nombre
+    expect(svg).toContain('aria-label="Cofoundy Identity · A &amp; B"');
   });
 });
