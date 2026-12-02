@@ -101,7 +101,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "build-storybook": "npm run verify:lockups && storybook build",
     "build:iife": "vite build --config vite.config.iife.ts",
     "build:iife:watch": "vite build --config vite.config.iife.ts --watch",
     "build:ds": "vite build -c vite.config.ds.ts && vite build -c vite.config.ds.ts --mode react && vite build -c vite.config.ds.ts --mode react-dom",
@@ -109,6 +109,8 @@
     "gen:agents": "tsx scripts/gen-atelier-agents-md.ts",
     "verify:agents": "tsx scripts/gen-atelier-agents-md.ts --check",
     "gen:springs": "tsx scripts/gen-spring-tokens.ts",
-    "verify:springs": "tsx scripts/gen-spring-tokens.ts --check"
+    "verify:springs": "tsx scripts/gen-spring-tokens.ts --check",
+    "gen:lockups": "tsx scripts/gen-identity-lockups.ts",
+    "verify:lockups": "tsx scripts/gen-identity-lockups.ts --check"
   }
 }

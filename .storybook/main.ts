@@ -7,6 +7,8 @@ const config: StorybookConfig = {
     '@storybook/addon-essentials',
     '@storybook/addon-interactions',
   ],
+  // Lockups de Cofoundy Identity → https://ui.cofoundy.dev/brand/identity/<slug>.svg (Casdoor los usa como logo).
+  staticDirs: [{ from: '../src/assets/brand/identity', to: '/brand/identity' }],
   framework: {
     name: '@storybook/react-vite',
     options: {},

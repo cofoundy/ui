@@ -53,3 +53,4 @@ pnpm-lock.yaml
 .cofoundy/state/history.jsonl
 .cofoundy/state/**/worker-id*
 .cofoundy/state/**/*.lock
+node_modules

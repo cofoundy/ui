@@ -1,0 +1,14 @@
+{
+  "$comment": "Marca de cada aplicación en Cofoundy Identity (id.cofoundy.dev). Cambiar un nombre o agregar una app = una línea aquí + `npm run gen:lockups`. El diseño vive en scripts/gen-identity-lockups.ts. Se publica en https://ui.cofoundy.dev/brand/identity/<slug>.svg",
+  "apps": {
+    "identity": "",
+    "oficina": "Oficina Virtual",
+    "basalt": "Basalt",
+    "basalt-ia": "Basalt · Conector IA",
+    "forms": "Forms",
+    "forms-ia": "Forms · Conector IA",
+    "gateway": "Gateway",
+    "gateway-ia": "Bóveda · Conector IA",
+    "motor-comercial": "Motor Comercial"
+  }
+}
