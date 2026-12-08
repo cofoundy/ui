@@ -57,7 +57,7 @@ const isoloSizes: Record<
   stacked: { sm: "default", default: "lg", lg: "xl", xl: "2xl" },
 };
 
-/** Wordmark «Cofoundy»: Space Grotesk Semibold, tracking -0.02em (igual en web, PDF y BRAND). */
+/** Wordmark «Cofoundy»: Space Grotesk Bold (700), tracking -0.02em (igual en web, PDF y BRAND; por qué 700: BRAND/assets/logo/peso-wordmark.md). */
 const WORDMARK_STYLE: React.CSSProperties = {
   fontFamily: "var(--font-brand, 'Space Grotesk', sans-serif)",
   letterSpacing: "-0.02em",
@@ -84,7 +84,7 @@ interface LogoHeaderProps
  * Cofoundy Logo Header — isologo + wordmark
  * `layout="horizontal"` (default): cubos a la izquierda, «Cofoundy» a la derecha.
  * `layout="stacked"`: cubos arriba, «Cofoundy» debajo y centrado (logo apilado oficial).
- * Uses Space Grotesk Semibold for the wordmark
+ * Uses Space Grotesk Bold (700) for the wordmark
  */
 function LogoHeader({
   className,
@@ -117,7 +117,7 @@ function LogoHeader({
       <span
         className={cn(
           wordmarkSize,
-          "font-semibold",
+          "font-bold",
           resolved === "color" ? "text-foreground" : "text-current"
         )}
         style={WORDMARK_STYLE}
@@ -129,7 +129,7 @@ function LogoHeader({
 }
 
 /**
- * Wordmark suelto («Cofoundy» en Space Grotesk Semibold). Es texto: el tamaño va con
+ * Wordmark suelto («Cofoundy» en Space Grotesk Bold). Es texto: el tamaño va con
  * clases `text-*` (no `h-*`) y el color con `text-*` o `currentColor`.
  */
 function Wordmark({
@@ -139,7 +139,7 @@ function Wordmark({
 }: React.HTMLAttributes<HTMLSpanElement>) {
   return (
     <span
-      className={cn("text-xl font-semibold text-foreground", className)}
+      className={cn("text-xl font-bold text-foreground", className)}
       style={{ ...WORDMARK_STYLE, ...style }}
       {...props}
     >
