@@ -1008,10 +1008,10 @@
 .font-sans { font-family: var(--font-sans); }
 .font-mono { font-family: var(--font-mono); }
 
-/* Brand name utility - Space Grotesk Semibold */
+/* Brand name utility - Space Grotesk Bold (el peso del wordmark del logo) */
 .cf-brand-name {
   font-family: var(--font-brand);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 

@@ -46,6 +46,8 @@ function ink() {
 }
 
 const font600 = opentype.parse(toArrayBuffer(readFileSync(resolve(ROOT, "scripts/fonts/space-grotesk-latin-600-normal.woff"))));
+/** «Cofoundy» va en 700, el peso del wordmark del logo (handbook BRAND/assets/logo/peso-wordmark.md). */
+const font700 = opentype.parse(toArrayBuffer(readFileSync(resolve(ROOT, "scripts/fonts/space-grotesk-latin-700-normal.woff"))));
 
 function toArrayBuffer(b: Buffer): ArrayBuffer {
   return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
@@ -77,7 +79,7 @@ export function renderLockup(name: string): string {
   const c = ink();
   const x = LAYOUT.isologo + LAYOUT.gap;
   const l1 = name ? LAYOUT.line1 : LAYOUT.oneLine;
-  const a = text(font600, "Cofoundy", x, l1.baseline, l1.size, c.cofoundy, "ink");
+  const a = text(font700, "Cofoundy", x, l1.baseline, l1.size, c.cofoundy, "ink");
   const space = font600.getAdvanceWidth(" ", l1.size);
   const b = text(font600, "Identity", x + a.width + space, l1.baseline, l1.size, c.identity);
   const parts = [a.svg, b.svg];

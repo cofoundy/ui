@@ -33,7 +33,7 @@ const meta: Meta<typeof LogoHeader> = {
     docs: {
       description: {
         component:
-          'Logo de Cofoundy: isologo + wordmark «Cofoundy» (Space Grotesk Semibold, -0.02em). Es la fuente de los archivos de `handbook/positioning/BRAND/assets/logo/` (`make-stacked.py`). Regla de uso: `identity.md` §02. Solo los cubos → `Logo`; solo el texto → `Wordmark`.\n' +
+          'Logo de Cofoundy: isologo + wordmark «Cofoundy» (Space Grotesk Bold 700, -0.02em). Es la fuente de los archivos de `handbook/positioning/BRAND/assets/logo/` (`make-logo.py`). Regla de uso: `identity.md` §02. Solo los cubos → `Logo`; solo el texto → `Wordmark`.\n' +
           VARIANT_TABLE_MD,
       },
     },
