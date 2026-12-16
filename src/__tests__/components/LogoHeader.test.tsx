@@ -44,4 +44,28 @@ describe("LogoHeader", () => {
     const { container } = render(<LogoHeader variant="flat" layout="stacked" />);
     expect(container.querySelector("svg")?.dataset.variant).toBe("flat");
   });
+
+  it("el wordmark lleva tamaño, peso y color en línea: no depende de la escala de texto de la app", () => {
+    const { container } = render(<LogoHeader size="sm" />);
+    const word = container.querySelector("span") as HTMLElement;
+    expect(word.style.fontSize).toBe("1.125rem");
+    expect(word.style.fontWeight).toBe("700");
+    expect(word.style.letterSpacing).toBe("-0.02em");
+    // color = cara principal del isologo, igual que los archivos del BRAND (make-logo.py)
+    expect(word.style.color).toBe("rgb(16, 61, 92)");
+    // sin clases text-* de tamaño que la app pueda redefinir
+    expect(word.className).not.toMatch(/\btext-(lg|xl|2xl|4xl|5xl)\b/);
+  });
+
+  it("en mono y flat el wordmark hereda currentColor", () => {
+    const { container } = render(<LogoHeader variant="flat" />);
+    expect((container.querySelector("span") as HTMLElement).style.color).toBe("currentcolor");
+  });
+
+  it("el apilado usa interlineado 1", () => {
+    const { container } = render(<LogoHeader layout="stacked" size="xl" />);
+    const word = container.querySelector("span") as HTMLElement;
+    expect(word.style.fontSize).toBe("3rem");
+    expect(word.style.lineHeight).toBe("1");
+  });
 });
