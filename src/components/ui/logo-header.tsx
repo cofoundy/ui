@@ -30,22 +30,28 @@ type LogoHeaderSize = "sm" | "default" | "lg" | "xl";
 type LogoHeaderLayout = "horizontal" | "stacked";
 
 /**
- * Tamaños por layout. En el apilado el isologo crece un escalón y el
- * wordmark va con interlineado 1, para que «Cofoundy» quede pegado y
- * centrado bajo los cubos (proporción del logo oficial de la web).
+ * Tamaño del wordmark por layout, en valores fijos (los de la escala por defecto de Tailwind:
+ * lg 1.125rem, xl 1.25rem, 2xl 1.5rem, 4xl 2.25rem, 5xl 3rem) y como estilo en línea, no como
+ * clase `text-*`: así el lockup sale con la misma proporción isologo/wordmark en cualquier app,
+ * aunque esa app redefina su escala de texto (cofoundy.dev redefine `--text-xl` a 1.5rem).
+ * En el apilado el isologo crece un escalón y el wordmark va con interlineado 1, para que
+ * «Cofoundy» quede pegado y centrado bajo los cubos (proporción del logo oficial de la web).
  */
-const wordmarkSizes: Record<LogoHeaderLayout, Record<LogoHeaderSize, string>> = {
+const wordmarkSizes: Record<
+  LogoHeaderLayout,
+  Record<LogoHeaderSize, Pick<React.CSSProperties, "fontSize" | "lineHeight">>
+> = {
   horizontal: {
-    sm: "text-lg",
-    default: "text-xl",
-    lg: "text-2xl",
-    xl: "text-4xl",
+    sm: { fontSize: "1.125rem", lineHeight: "1.75rem" },
+    default: { fontSize: "1.25rem", lineHeight: "1.75rem" },
+    lg: { fontSize: "1.5rem", lineHeight: "2rem" },
+    xl: { fontSize: "2.25rem", lineHeight: "2.5rem" },
   },
   stacked: {
-    sm: "text-lg leading-none",
-    default: "text-2xl leading-none",
-    lg: "text-4xl leading-none",
-    xl: "text-5xl leading-none",
+    sm: { fontSize: "1.125rem", lineHeight: 1 },
+    default: { fontSize: "1.5rem", lineHeight: 1 },
+    lg: { fontSize: "2.25rem", lineHeight: 1 },
+    xl: { fontSize: "3rem", lineHeight: 1 },
   },
 };
 
@@ -60,8 +66,15 @@ const isoloSizes: Record<
 /** Wordmark «Cofoundy»: Space Grotesk Bold (700), tracking -0.02em (igual en web, PDF y BRAND; por qué 700: BRAND/assets/logo/peso-wordmark.md). */
 const WORDMARK_STYLE: React.CSSProperties = {
   fontFamily: "var(--font-brand, 'Space Grotesk', sans-serif)",
+  fontWeight: 700,
   letterSpacing: "-0.02em",
 };
+
+/**
+ * Color del wordmark en `variant="color"`: #103D5C, el de la cara principal del isologo (el mismo
+ * de los archivos del BRAND, `make-logo.py`). En `mono` y `flat` hereda `currentColor`.
+ */
+const WORDMARK_COLOR = "#103D5C";
 
 interface LogoHeaderProps
   extends React.HTMLAttributes<HTMLDivElement>,
@@ -84,7 +97,8 @@ interface LogoHeaderProps
  * Cofoundy Logo Header — isologo + wordmark
  * `layout="horizontal"` (default): cubos a la izquierda, «Cofoundy» a la derecha.
  * `layout="stacked"`: cubos arriba, «Cofoundy» debajo y centrado (logo apilado oficial).
- * Uses Space Grotesk Bold (700) for the wordmark
+ * Uses Space Grotesk Bold (700) for the wordmark. Tamaño y color del wordmark van en línea:
+ * el lockup no depende de la escala de texto ni de los tokens de la app que lo usa.
  */
 function LogoHeader({
   className,
@@ -115,12 +129,12 @@ function LogoHeader({
     <div className={rootClassName} data-layout={layoutKey} data-variant={resolved} {...props}>
       {!wordmarkOnly && <Logo size={isoloSize} variant={resolved} aria-hidden />}
       <span
-        className={cn(
-          wordmarkSize,
-          "font-bold",
-          resolved === "color" ? "text-foreground" : "text-current"
-        )}
-        style={WORDMARK_STYLE}
+        className={cn("cf-wordmark", resolved === "color" ? undefined : "text-current")}
+        style={{
+          ...WORDMARK_STYLE,
+          ...wordmarkSize,
+          color: resolved === "color" ? WORDMARK_COLOR : "currentColor",
+        }}
       >
         Cofoundy
       </span>
