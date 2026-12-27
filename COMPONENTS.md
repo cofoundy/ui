@@ -42,6 +42,7 @@ Most common needs first. Story URL pattern: `https://ui.cofoundy.dev/?path=/docs
 | 404 / not-found page | `NotFound` | UI | `ui-notfound` |
 | Sidebar layout system (composable) | `Sidebar*` (Provider / Content / Header / Footer / Menu / ...) | UI | `ui-sidebar` |
 | Dialog / modal | `Dialog` (+ `DialogContent`, `DialogTrigger`, ...) | UI | `ui-dialog` |
+| Name of the X in `Dialog`/`Sheet` for screen readers, in the page language | `CloseLabelProvider` (app root; default «Close») | UI | `ui-dialog` |
 | Confirm + danger-zone | `ConfirmDialog`, `DangerZone`, `DangerZoneItem` | UI | `ui-confirmdialog` |
 | Dropdown menu | `DropdownMenu` (+ subcomponents) | UI | `ui-dropdownmenu` |
 | Bottom sheet / side sheet | `Sheet` (+ subcomponents) | UI | `ui-sheet` |

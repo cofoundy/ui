@@ -124,6 +124,7 @@ export {
   DialogTitle,
   DialogDescription,
 } from "./dialog";
+export { CloseLabelProvider } from "./close-label";
 
 // Danger Zone
 export {
