@@ -145,6 +145,8 @@ export {
   BreadcrumbEllipsis,
 } from "./components/ui";
 
+export { CloseLabelProvider } from "./components/ui";
+
 // Dialog
 export {
   Dialog,
