@@ -5,6 +5,16 @@ All notable changes to `@cofoundy/ui` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.2] — 2026-12-27
+
+### Added
+
+- **`CloseLabelProvider`** — the name screen readers announce for the X of `Dialog` and `Sheet`, set once at the app root. Default «Close».
+
+### Changed
+
+- **Bump the version with every change to `src/`.** Bundlers (webpack's managed paths, and so Next's `.next/cache`) key `node_modules` by package version: with the same version, a consumer updated to a new commit builds a mix of old and new files.
+
 ## [0.6.1] — 2026-05-22
 
 ### Fixed
