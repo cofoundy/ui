@@ -15,6 +15,11 @@ const meta: Meta<typeof CofoundyBadge> = {
       control: 'text',
       description: 'Text before "Cofoundy"',
     },
+    tone: {
+      control: 'select',
+      options: ['auto', 'light', 'dark'],
+      description: 'Auto sigue el data-theme más cercano. Usa dark para un footer oscuro o de color en una página clara.',
+    },
   },
   parameters: {
     docs: {
@@ -50,13 +55,13 @@ export const AllVariants: Story = {
     <div className="flex flex-col items-center gap-8">
       <div className="text-center">
         <p className="mb-3 text-[10px] uppercase tracking-widest text-muted-foreground">
-          professional — cubo color + texto azul de marca · sitios corporativos
+          professional — cubo según el fondo + texto azul de marca · sitios corporativos
         </p>
         <CofoundyBadge variant="professional" />
       </div>
       <div className="text-center">
         <p className="mb-3 text-[10px] uppercase tracking-widest text-muted-foreground">
-          shimmer — cubo color + brillo animado · demos y lanzamientos
+          shimmer — cubo según el fondo + brillo animado · demos y lanzamientos
         </p>
         <CofoundyBadge variant="shimmer" />
       </div>
@@ -75,6 +80,20 @@ export const AllVariants: Story = {
     </div>
   ),
   name: 'Variantes y cuándo usarlas',
+};
+
+export const Themes: Story = {
+  name: 'Fondos claro y oscuro',
+  render: (args) => (
+    <div className="flex flex-wrap justify-center gap-4">
+      <div data-theme="light" className="rounded-lg bg-white p-8">
+        <CofoundyBadge {...args} />
+      </div>
+      <div data-theme="dark" className="rounded-lg bg-cf-midnight p-8">
+        <CofoundyBadge {...args} />
+      </div>
+    </div>
+  ),
 };
 
 export const InFooterContext: Story = {
